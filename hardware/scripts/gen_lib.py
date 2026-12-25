@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write hardware/lib: header and coil symbols, and the coil solder-pad footprint."""
+"""Write hardware/lib: header and coil symbols, and the coil-pad and switch footprints."""
 import sys
 from pathlib import Path
 
@@ -70,6 +70,38 @@ def coil_pads():
 '''
 
 
+def switch(name, descr, pads, body, court, extra=""):
+    pd = "\n  ".join(f'(pad "{n}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Mask" "F.Paste"))' for n, x, y, w, h in pads)
+    rect = lambda x, y, l, w: f'(fp_rect (start {-x} {-y}) (end {x} {y}) (stroke (width {w}) (type solid)) (fill no) (layer "{l}"))'
+    fx = lambda y, ref, l: f'(property "{ref}" "{"REF**" if ref == "Reference" else name}" (at 0 {y} 0) (layer "{l}") (effects (font (size 0.8 0.8) (thickness 0.12))))'
+    return f'''(footprint "{name}" (version 20241229) (generator "airtime_gen_lib") (layer "F.Cu")
+  (descr "{descr}")
+  (attr smd)
+  {fx(-court[1] - 0.8, "Reference", "F.SilkS")}
+  {fx(court[1] + 0.8, "Value", "F.Fab")}
+  {rect(*body, "F.Fab", 0.1)}
+  {rect(*court, "F.CrtYd", 0.05)}
+  {extra}
+  {pd}
+)
+'''
+
+
+def button():
+    """TE drawing 2-1437565-7, turned so the leads run along x. Terminals 1-2 are joined, and 3-4."""
+    pads = [(n, sx * 4.55, y, 2.1, 1.4) for n, y in (("1", -2.23), ("2", 2.23)) for sx in (-1, 1)]
+    silk = "\n  ".join(f'(fp_line (start -3.1 {y}) (end 3.1 {y}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))' for y in (-3.12, 3.12))
+    return switch("SW_Push_TE_FSMxJSM", "TE FSMxJSM 6x6 mm gull-wing tactile switch, TE drawing 2-1437565-7", pads, (3, 3), (5.85, 3.3), silk)
+
+
+def slide():
+    """SHOU HAN MST22D18G2 drawing: 2.5 mm pitch, pads 1 mm wide, 4 mm inside and 8 mm outside."""
+    pads = [(str(i + 1 + 3 * r), 2.5 * (i - 1), 3.0 * (2 * r - 1), 1.0, 2.0) for r in (0, 1) for i in range(3)]
+    silk = "\n  ".join(f'(fp_line (start {x} -1.9) (end {x} 1.9) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))' for x in (-4.65, 4.65))
+    silk += '\n  (fp_circle (center -3.6 -3.6) (end -3.45 -3.6) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))'
+    return switch("SW_DPDT_MST22D18G2", "SHOU HAN MST22D18G2 DPDT slide switch, gull wing, maker's drawing", pads, (4.5, 1.8), (4.9, 4.25), silk)
+
+
 def symbols():
     return {"RPi_GPIO": header(), "Coil_Ferrite": coil("Coil_Ferrite", True), "Coil_Air": coil("Coil_Air", False)}
 
@@ -80,6 +112,8 @@ def main():
     (lib / "airtime.kicad_sym").write_text('(kicad_symbol_lib (version 20241209) (generator "airtime_gen_lib")\n'
                                            + "\n".join(symbols().values()) + "\n)\n")
     (lib / "airtime.pretty/CoilPads_StrainRelief.kicad_mod").write_text(coil_pads())
+    (lib / "airtime.pretty/SW_Push_TE_FSMxJSM.kicad_mod").write_text(button())
+    (lib / "airtime.pretty/SW_DPDT_MST22D18G2.kicad_mod").write_text(slide())
 
 
 if __name__ == "__main__":

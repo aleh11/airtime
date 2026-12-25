@@ -1,0 +1,7 @@
+Designator,Qty,Value,Footprint,Manufacturer,MPN,LCSC,JLCPCB library,Rating,"Unit price USD (JLCPCB, 2026-12-25)",Fit,Datasheet,Checked against
+J1,1,2x20 socket,PinSocket_2x20_P2.54mm_Vertical,ZHOURI,2.54-2*20,C2977589,Extended,"2.54 mm, through-hole, bottom side",0.3196,fit,https://datasheet.lcsc.com/datasheet/pdf/3b14debf07a36a1891d4e7bca44d0f5d.pdf,same part as v1 (docs/AirTime-Hat-PCB BOM)
+R3 R4 R5 R2,4,560,R_0603_1608Metric,UNI-ROYAL,0603WAF5600T5E,C23204,Basic,"0.1 W, 1%",0.0032,fit,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf,datasheet + JLCPCB page
+LED2 LED3,2,GREEN,LED_0805_2012Metric,Hubei KENTO,KT-0805YG,C2292,Extended,25 mA,0.0157,fit,https://datasheet.lcsc.com/datasheet/pdf/19f6675a4d9f44a93a5d80acb1d1ab12.pdf,"datasheet: yellow-green 568-574 nm, Vf 1.8-2.4 V. Its terminal 1 is the ANODE"
+LED4,1,BLUE,LED_0805_2012Metric,Hubei KENTO,KT-0805B,C2293,Extended,30 mA,0.0126,fit,https://datasheet.lcsc.com/datasheet/pdf/9a7fc33381ae4e77b7c41ed47946c877.pdf,"datasheet: 460-475 nm, Vf 2.6-3.1 V at 5 mA. Its terminal 1 is the ANODE"
+SW1,1,FSM6JSMA,SW_Push_TE_FSMxJSM,TE Connectivity,FSM6JSMA,C178262,Extended,50 mA at 24 V DC,0.3827,fit,https://datasheet.lcsc.com/datasheet/pdf/cac5214d41497d2279b462e5ad78ee08.pdf,"TE drawing 2-1437565-7: land pattern, pairs 1-2 and 3-4. 7 mm tall like v1's button"
+R6 R7,2,4.7k,R_0603_1608Metric,UNI-ROYAL,0603WAF4701T5E,C23162,Basic,"0.1 W, 1%",0.0014,fit,https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf,datasheet + JLCPCB page

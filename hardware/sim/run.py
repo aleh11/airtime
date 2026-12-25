@@ -129,7 +129,7 @@ def report(r):
     for dl in ("0.9", "1", "1.1"):
         o.append(f"| {float(dl)*100:.0f}% | " + " | ".join(f"{g(f'tol Rs={R} L={dl} C={dc}'):.1f}" for R in (10, 30) for dc in ("0.95", "1", "1.05")) + " |")
     o += ["", "## If the coil already has a capacitor across it", "",
-          "DCF77 receiver antennas are normally sold with a capacitor soldered across the coil, tuning it to 77.5 kHz.",
+          "DCF77 receiver antennas are often sold with a capacitor soldered across the coil, tuning it to 77.5 kHz. HKW's is.",
           "The user guide tells people to buy one of these. If that capacitor stays on:", "",
           "| Coil | 77.5 kHz | 60 kHz | 40 kHz |", "|---|---|---|---|"]
     for L in ("1.081", "0.897"):

@@ -37,7 +37,7 @@ Retuned: 6.5 nF at 60 kHz gives 56.5 mA, 14.6 nF at 40 kHz gives 56.8 mA (10 ohm
 
 ## If the coil already has a capacitor across it
 
-DCF77 receiver antennas are normally sold with a capacitor soldered across the coil, tuning it to 77.5 kHz.
+DCF77 receiver antennas are often sold with a capacitor soldered across the coil, tuning it to 77.5 kHz. HKW's is.
 The user guide tells people to buy one of these. If that capacitor stays on:
 
 | Coil | 77.5 kHz | 60 kHz | 40 kHz |

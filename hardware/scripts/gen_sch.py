@@ -183,7 +183,7 @@ def far(s, a="IO4", b="IO17"):
     s.text(1, 19.5, "Carrier high: GPIO4 = clock, GPIO17 = high-Z. Q1 switches and C1 resonates with the coil.\n"
                     "Carrier low: GPIO17 = low. R9/R10 hold the base near 0.5 V, so the carrier stops completely.\n"
                     "Off: GPIO4 = input with pull-up. R11 keeps Q1 off (v1 simulates at about 8 mA here).\n"
-                    "R8: 1206, at least 0.25 W. C1: 100 V C0G, never X7R. C2 is an empty tuning position.")
+                    "R8: 1206, at least 0.25 W. C1: C0G, never X7R. C2 is an empty tuning position.")
 
 
 def close(s, a="IO4", b="IO17"):
@@ -210,7 +210,7 @@ def mode(s):
         s.wire((11, y - 1), (12, y - 1)); s.label(12, y - 1, net + "_FAR")
         s.wire((11, y + 1), (12, y + 1)); s.label(12, y + 1, net + "_CLOSE")
     s.text(1, 20.5, "One slider moves both poles.\nContacts 1 and 4: FAR.  3 and 6: CLOSE.\n"
-                    "Check the slider side against the\nC&K drawing before the silkscreen.")
+                    "The slider sits at the connected end\n(maker's drawing).")
 
 
 def leds(s):
