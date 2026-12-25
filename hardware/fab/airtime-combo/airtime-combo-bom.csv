@@ -1,0 +1,15 @@
+Line #,Qty,Designator,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,LCSC Part #,Your Instructions / Notes
+1,1,J1,ZHOURI,2.54-2*20,"2x20 socket; 2.54 mm, through-hole, bottom side",PinSocket_2x20_P2.54mm_Vertical,THT,C2977589,"Fit on the BOTTOM side, soldered from the top"
+2,4,"R3, R4, R5, R2",Yageo,RC0603FR-07560RL,"560; 0.1 W, 1%",R_0603_1608Metric,SMD,C114629,
+3,2,"LED2, LED3",Hubei KENTO,KT-0805YG,GREEN; 25 mA,LED_0805_2012Metric,SMD,C2292,Cathode at the silkscreen bracket end (pad 1). The maker's drawing calls the ANODE terminal 1
+4,1,LED4,Hubei KENTO,KT-0805B,BLUE; 30 mA,LED_0805_2012Metric,SMD,C2293,Cathode at the silkscreen bracket end (pad 1). The maker's drawing calls the ANODE terminal 1
+5,1,SW1,TE Connectivity,FSM6JSMA,FSM6JSMA; 50 mA at 24 V DC,SW_Push_TE_FSMxJSM,SMD,C178262,
+6,1,SW2,SHOU HAN,MST22D18G2,MST22D18G2; 0.1 A at 12 V DC,SW_DPDT_MST22D18G2,SMD,C431544,
+7,1,R9,Yageo,RC0603FR-07680RL,"680; 0.1 W, 1%",R_0603_1608Metric,SMD,C112310,
+8,1,R10,Yageo,RC0603FR-07120RL,"120; 0.1 W, 1%",R_0603_1608Metric,SMD,C114640,
+9,1,R11,Yageo,RC0603FR-0710KL,"10k; 0.1 W, 1%",R_0603_1608Metric,SMD,C98220,
+10,1,Q1,onsemi,MMBT3904LT1G,"MMBT3904; 40 V, 200 mA, 225 mW",SOT-23,SMD,C81464,
+11,1,R8,Yageo,RC1206FR-07200RL,"200; 0.25 W, 1%, 1206",R_1206_3216Metric,SMD,C114939,
+12,1,C1,TDK,C3216NP02A392J060AA,"3.9nF; 100 V, C0G/NP0, 5%",C_1206_3216Metric,SMD,C2172438,"C0G/NP0 only, never X7R. 100 V preferred. Substitute: 3.9 nF 5% C0G 1206, 50 V minimum, e.g. Yageo CC1206JRNPO9BN392"
+13,0,C2,,,DNP,C_1206_3216Metric,SMD,,DO NOT FIT. Leave the pads empty
+14,2,"R6, R7",Yageo,RC0603FR-074K7L,"4.7k; 0.1 W, 1%",R_0603_1608Metric,SMD,C99782,

@@ -1,0 +1,4 @@
+airtime-combo: 20 nets, 67 connected pins, 25 no-connects: schematic vs design.py 0 differences, design.py vs plan 0 differences
+airtime-far: 14 nets, 52 connected pins, 25 no-connects: schematic vs design.py 0 differences, design.py vs plan 0 differences
+airtime-close: 12 nets, 40 connected pins, 26 no-connects: schematic vs design.py 0 differences, design.py vs plan 0 differences
+GPIO socket on the bottom: 40/40 pads land on the v1 hole for the same Pi pin

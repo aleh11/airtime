@@ -1,0 +1,3 @@
+airtime-combo: 0 problems. 45 nets traced through Gerber copper, 90 islands, smallest gap 0.209 mm, copper to edge 0.50 mm, 106 plated + 12 unplated holes, QR ['https://airtime.diy', 'https://github.com/aleh11/airtime'] read in 36 of 36 tries
+airtime-far: 0 problems. 39 nets traced through Gerber copper, 78 islands, smallest gap 0.209 mm, copper to edge 0.50 mm, 104 plated + 10 unplated holes, QR ['https://airtime.diy', 'https://github.com/aleh11/airtime'] read in 36 of 36 tries
+airtime-close: 0 problems. 38 nets traced through Gerber copper, 76 islands, smallest gap 0.208 mm, copper to edge 0.50 mm, 106 plated + 10 unplated holes, QR ['https://airtime.diy', 'https://github.com/aleh11/airtime'] read in 36 of 36 tries
