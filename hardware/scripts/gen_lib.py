@@ -70,7 +70,7 @@ def coil_pads():
 '''
 
 
-def switch(name, descr, pads, body, court, extra=""):
+def switch(name, descr, pads, body, court, extra="", model=None):
     pd = "\n  ".join(f'(pad "{n}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Mask" "F.Paste"))' for n, x, y, w, h in pads)
     rect = lambda x, y, l, w: f'(fp_rect (start {-x} {-y}) (end {x} {y}) (stroke (width {w}) (type solid)) (fill no) (layer "{l}"))'
     fx = lambda y, ref, l: f'(property "{ref}" "{"REF**" if ref == "Reference" else name}" (at 0 {y} 0) (layer "{l}") (effects (font (size 0.8 0.8) (thickness 0.12))))'
@@ -83,6 +83,7 @@ def switch(name, descr, pads, body, court, extra=""):
   {rect(*court, "F.CrtYd", 0.05)}
   {extra}
   {pd}
+  (model "${{KIPRJMOD}}/../lib/airtime.3dshapes/{model}.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
 '''
 
@@ -91,7 +92,7 @@ def button():
     """TE drawing 2-1437565-7, turned so the leads run along x. Terminals 1-2 are joined, and 3-4."""
     pads = [(n, sx * 4.55, y, 2.1, 1.4) for n, y in (("1", -2.23), ("2", 2.23)) for sx in (-1, 1)]
     silk = "\n  ".join(f'(fp_line (start -3.1 {y}) (end 3.1 {y}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))' for y in (-3.12, 3.12))
-    return switch("SW_Push_TE_FSMxJSM", "TE FSMxJSM 6x6 mm gull-wing tactile switch, TE drawing 2-1437565-7", pads, (3, 3), (5.85, 3.3), silk)
+    return switch("SW_Push_TE_FSMxJSM", "TE FSMxJSM 6x6 mm gull-wing tactile switch, TE drawing 2-1437565-7", pads, (3, 3), (5.85, 3.3), silk, "SW_Push_TE_FSM6JSMA")
 
 
 def slide():
@@ -99,7 +100,7 @@ def slide():
     pads = [(str(i + 1 + 3 * r), 2.5 * (i - 1), 3.0 * (2 * r - 1), 1.0, 2.0) for r in (0, 1) for i in range(3)]
     silk = "\n  ".join(f'(fp_line (start {x} -1.9) (end {x} 1.9) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))' for x in (-4.65, 4.65))
     silk += '\n  (fp_circle (center -3.6 -3.6) (end -3.45 -3.6) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))'
-    return switch("SW_DPDT_MST22D18G2", "SHOU HAN MST22D18G2 DPDT slide switch, gull wing, maker's drawing", pads, (4.5, 1.8), (4.9, 4.25), silk)
+    return switch("SW_DPDT_MST22D18G2", "SHOU HAN MST22D18G2 DPDT slide switch, gull wing, maker's drawing", pads, (4.5, 1.8), (4.9, 4.25), silk, "SW_DPDT_MST22D18G2")
 
 
 def symbols():

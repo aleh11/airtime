@@ -1,0 +1,7 @@
+Line #,Qty,Designator,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,LCSC Part #,Your Instructions / Notes
+1,1,J1,ZHOURI,2.54-2*20,"2x20 socket; 2.54 mm, through-hole, bottom side",PinSocket_2x20_P2.54mm_Vertical,THT,C2977589,"Fit on the BOTTOM side, soldered from the top"
+2,4,"R3, R4, R5, R2",Yageo,RC0603FR-07560RL,"560; 0.1 W, 1%",R_0603_1608Metric,SMD,C114629,
+3,2,"LED2, LED3",Hubei KENTO,KT-0805YG,GREEN; 25 mA,LED_0805_2012Metric,SMD,C2292,Cathode at the silkscreen bracket end (pad 1). The maker's drawing calls the ANODE terminal 1
+4,1,LED4,Hubei KENTO,KT-0805B,BLUE; 30 mA,LED_0805_2012Metric,SMD,C2293,Cathode at the silkscreen bracket end (pad 1). The maker's drawing calls the ANODE terminal 1
+5,1,SW1,TE Connectivity,FSM6JSMA,FSM6JSMA; 50 mA at 24 V DC,SW_Push_TE_FSMxJSM,SMD,C178262,
+6,2,"R6, R7",Yageo,RC0603FR-074K7L,"4.7k; 0.1 W, 1%",R_0603_1608Metric,SMD,C99782,

@@ -14,4 +14,5 @@
   (pad "4" smd rect (at -2.5 3.0) (size 1.0 2.0) (layers "F.Cu" "F.Mask" "F.Paste"))
   (pad "5" smd rect (at 0.0 3.0) (size 1.0 2.0) (layers "F.Cu" "F.Mask" "F.Paste"))
   (pad "6" smd rect (at 2.5 3.0) (size 1.0 2.0) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (model "${KIPRJMOD}/../lib/airtime.3dshapes/SW_DPDT_MST22D18G2.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
