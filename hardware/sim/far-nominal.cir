@@ -1,0 +1,31 @@
+* AirTime far path: high f=77500 L=0.0010814 Rs=10 C=3.9e-09 Cp=0 R11=True
+Vcc vcc 0 5
+Vg g 0 PULSE(0 3.3 0 20n 20n 6.43161e-06 1.29032e-05)
+Rg  g   io4 25
+R9  io4 b 680
+R10 b   io17 120
+Ra  io17 0 1e+07
+R11 b 0 10000
+R8  vcc c 200
+Vq  c cq 0
+Q1  cq b 0 QN
+C1  c x 3.9e-09
+L1  x y 0.0010814
+Rs  y 0 10
+* no capacitor across the coil
+.model QN NPN(IS=6.734f VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m
++ BR=.7371 NC=2 RC=1 CJC=3.638p CJE=4.493p TR=239.5n TF=301.2p RB=10)
+.options method=gear reltol=1e-4
+.tran 6.45161e-08 0.0051612903 0.0046451613 6.45161e-08
+.meas tran ipp PP i(L1)
+.meas tran pr8 AVG par('(v(vcc)-v(c))*(v(vcc)-v(c))/200')
+.meas tran icc AVG i(Vcc)
+.meas tran pq AVG par('v(c)*i(Vq)')
+.meas tran c1max MAX par('v(c)-v(x)')
+.meas tran c1min MIN par('v(c)-v(x)')
+.meas tran xmax MAX v(x)
+.meas tran cmax MAX v(c)
+.meas tran cmin MIN v(c)
+.meas tran ig MAX i(Vg)
+.meas tran ign MIN i(Vg)
+.end
