@@ -15,6 +15,7 @@ sys.path.insert(0, str(HW))
 import cv2
 import design as D
 import gerbonara as gn
+import zxingcpp
 from gerbonara.utils import MM
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
@@ -113,13 +114,20 @@ def board(name):
         gap = min(a.distance(b) for k, (l, a) in enumerate(isl) for m, b in isl[k + 1:] if m == l and a.distance(b) < 1)
         edge_gap = min(box(0, 0, 30, 65).exterior.distance(g) for _, g in isl)
     im = cv2.imread(str(o / f"{name}-bottom.png"), 0)
-    im = cv2.resize(im, None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA)
-    urls = set(cv2.QRCodeDetector().detectAndDecodeMulti(im)[1])
+    h, w = im.shape
+    urls, reads = set(), 0
+    for scale in (.8, .4, .25):            # as a phone might see it: smaller, turned, blurred
+        for angle in (0, 17, 90):
+            for blur in (0, 1.2):
+                m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, scale)
+                v = cv2.warpAffine(im, m, (w, h), borderValue=90, flags=cv2.INTER_AREA)
+                got = {r.text for r in zxingcpp.read_barcodes(cv2.GaussianBlur(v, (0, 0), blur) if blur else v)}
+                urls |= got; reads += len(got)
     need = {v["url"] for v in json.loads((HW / "reference/qr.json").read_text()).values()}
-    if urls != need:
-        bad.append(f"QR codes read {urls}")
+    if urls != need or reads < 30:
+        bad.append(f"QR codes read {urls}, {reads} of 36 tries")
     return name, bad, (f"{len(where)} nets traced through Gerber copper, {len(isl)} islands, smallest gap {gap:.3f} mm, "
-                       f"copper to edge {edge_gap:.2f} mm, {len(pth)} plated + {len(npth)} unplated holes, QR {sorted(urls)}")
+                       f"copper to edge {edge_gap:.2f} mm, {len(pth)} plated + {len(npth)} unplated holes, QR {sorted(urls)} read in {reads} of 36 tries")
 
 
 if __name__ == "__main__":

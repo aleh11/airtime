@@ -26,7 +26,9 @@ NAMES = {"airtime-combo": "COMBO", "airtime-far": "FAR", "airtime-close": "CLOSE
 # No pour, tracks or vias here: the coil lies over it (PLAN section 7 rule 4). v1 coordinates.
 COIL_AREA = (D.OUTLINE["x"], 13.0, 50.0, 54.0)
 QR_SIZE = 0.4                              # mm per module
-QR_AT = {"GitHub": (45.8, 41.4), "airtime.diy": (45.8, 25.0)}   # centres, bottom side
+QR_QUIET = 3                               # white border, modules
+QR_HALF = (29 + 2 * QR_QUIET) * QR_SIZE / 2
+QR_AT = {"GitHub": (46.6, 42.6), "airtime.diy": (46.6, 26.0)}   # centres, bottom side
 FIDUCIALS = [(48.0, 62.2), (60.3, 2.3), (40.6, 9.0)]
 
 mm = K.FromMM
@@ -417,7 +419,7 @@ class Layout:
               ", ".join(f"{z.GetFilledArea() / 1e12:.0f} mm2" for z in zones))
 
     def in_qr(self, x, y):
-        h = 33 * QR_SIZE / 2 + .4
+        h = QR_HALF + .4
         return any(abs(x - a) < h and abs(y - b) < h for a, b in QR_AT.values())
 
     # ------------------------------------------------------------ silkscreen
@@ -497,11 +499,11 @@ class Layout:
         qr = json.loads((HW / "reference/qr.json").read_text())
         for k, (cx, cy) in QR_AT.items():
             self.qr(qr[k]["rows"], cx, cy)
-            self.text(k, cx, cy - 33 * QR_SIZE / 2 - .9, 0.9, "B")
+            self.text(k, cx, cy - QR_HALF - .9, 0.9, "B")
 
     def qr(self, rows, cx, cy):
-        """White ink is the light modules plus a 2-module quiet zone. The dark ones stay bare."""
-        q, n = 2, len(rows)
+        """White ink is the light modules plus the quiet zone. The dark ones stay bare."""
+        q, n = QR_QUIET, len(rows)
         full = n + 2 * q
         light = lambda r, c: not (q <= r < q + n and q <= c < q + n and rows[r - q][c - q] == "#")
         group = K.PCB_GROUP(self.b)

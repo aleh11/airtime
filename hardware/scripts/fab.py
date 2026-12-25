@@ -25,7 +25,7 @@ def run(*a):
 def bom(name, out):
     rows = OrderedDict()
     for p in D.build(name).parts:
-        if p.kind.in_bom and not p.dnp:
+        if p.kind.in_bom:
             rows.setdefault(id(p.kind), []).append(p)
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
@@ -37,10 +37,25 @@ def bom(name, out):
                 note = "Fit on the BOTTOM side, soldered from the top"
             elif k in (D.LED_G, D.LED_B):
                 note = "Cathode at the silkscreen bracket end (pad 1). The maker's drawing calls the ANODE terminal 1"
+            elif ps[0].dnp:
+                w.writerow([i, 0, ps[0].ref, "", "", "DNP", k.footprint.split(":")[1], "SMD", "", "DO NOT FIT. Leave the pads empty"])
+                continue
             elif k is D.C3N9:
-                note = "C0G/NP0 only, never X7R. Substitute: 3.9 nF 5% C0G 1206, 50 V or more, e.g. Yageo CC1206JRNPO9BN392"
+                note = "C0G/NP0 only, never X7R. 100 V preferred. Substitute: 3.9 nF 5% C0G 1206, 50 V minimum, e.g. Yageo CC1206JRNPO9BN392"
             w.writerow([i, len(ps), ", ".join(p.ref for p in ps), k.mfr, k.mpn, f"{k.value}; {k.rating}", k.footprint.split(":")[1],
                         "SMD" if k.machine else "THT", k.lcsc, note])
+
+
+def centre_socket(path):
+    """KiCad gives a through-hole socket's position as pin 1. Assemblers expect the body centre."""
+    x0, y0, *_ = D.build("airtime-far").part("J1").pos
+    x, y = x0 + 1.27 - D.OUTLINE["x"], y0 - 19 * 1.27 - D.OUTLINE["y"]
+    rows = list(csv.reader(open(path)))
+    for r in rows:
+        if r[0] == "J1":
+            r[3:5] = [f"{x:.6f}", f"{y:.6f}"]
+    with open(path, "w", newline="") as f:
+        csv.writer(f).writerows(rows)
 
 
 def main():
@@ -65,6 +80,7 @@ def main():
             raise SystemExit(f"{j.args}: {err}")
     for n in names:
         o = HW / "fab" / n
+        centre_socket(o / f"{n}-placement.csv")
         js = [run("pcb", "render", *v, "--quality", "basic", "--background", "opaque", "-w", 1400, "--height", 1800 if k == "angled" else 2500,
                   "-o", o / f"{n}-{k}.png", HW / n / f"{n}.kicad_pcb") for k, v in VIEWS.items()]
         for j in js:
